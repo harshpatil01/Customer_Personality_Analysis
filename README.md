@@ -2,7 +2,31 @@
 
 > **Context:** Data science internship project at Ai Variant (2024–2025), built on a public dataset. Shared with no confidential company data.
 
-## Overview
+## Audience planner · personal extension
+
+Which repeat buyers have gone quiet? This independent, AI-assisted browser demo uses 480 fictional buyers and explicit recency, frequency and spend rules. The original internship clustering analysis and Streamlit app remain separate. The planner uses no internship files or trained models.
+
+Run from the repository root with Python 3 and open [the local planner](http://127.0.0.1:4223/).
+
+```sh
+python3 -m http.server 4223 --bind 127.0.0.1 --directory docs
+```
+
+With Node.js 22, run `node --test tests/segments.test.mjs`. No package install is needed for this extension.
+
+Try changing the active window from 60 days to 90. Regulars must have at least the minimum orders and spend. Only buyers beyond the active window count as inactive. The default sample has 92 lapsed regulars at 60 days, four orders and €200. This is a synthetic illustration. Historical spend does not estimate recoverable revenue.
+
+Import or paste one anonymised row per buyer for a consistent reporting period. Use exactly these headers in any order. The planner accepts commas, tabs or semicolons, up to 10,000 rows and 1 MB. Use tabs or semicolons for decimal commas. Omit currency symbols, thousands separators and personal identifiers.
+
+```csv
+days,orders,spend
+90,5,320.50
+14,2,70
+```
+
+The browser calculates four exclusive groups and exports totals and threshold settings. Refresh to clear the data. The demo assumes euro amounts and unique buyers. It cannot detect duplicate records or determine contact permission. Campaign ideas are hypotheses to test.
+
+## Original analysis
 This project analyzes customer behavior and spending patterns to segment customers into distinct groups. By leveraging clustering algorithms, we uncover actionable insights to enable:
 - Targeted marketing campaigns
 - Improved customer satisfaction
@@ -58,7 +82,7 @@ The dataset contains customer demographics, purchasing habits, and engagement me
 4. **Model Selection:** Used metrics like Silhouette Score for selecting optimal models.
 
 ## Deployment
-The project is deployed as an interactive Streamlit app featuring:
+The repository includes a Streamlit app featuring:
 - Clustering visualization
 - PCA-based dimensionality reduction
 - Dynamic method and parameter selection

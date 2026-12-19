@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Customer segments · Audience planner</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <strong><span>◒</span> Audience planner</strong>
+      <nav>
+        <a href="#method">How it works</a
+        ><a href="https://github.com/harshpatil01/Customer_Personality_Analysis"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <small>Customer segmentation</small>
+          <h1>Who’s worth <em>winning back?</em></h1>
+          <p>
+            Find regular buyers who’ve gone quiet. Adjust the rules to see how
+            many people qualify and what they spent.
+          </p>
+          <div class="actions">
+            <button id="open">Import data</button
+            ><button class="outline" id="export">Export summary ↓</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 360 224" aria-hidden="true">
+          <ellipse cx="187" cy="199" rx="151" ry="12" fill="#c6bcf0" />
+          <g
+            stroke="#211843"
+            stroke-width="4"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            <g transform="rotate(-13 136 101)">
+              <rect
+                x="76"
+                y="28"
+                width="106"
+                height="128"
+                rx="9"
+                fill="#ffc55e"
+              />
+              <circle cx="128" cy="63" r="17" fill="#fff8eb" />
+              <path d="M95 114q4-54 66 0" fill="#fff8eb" />
+            </g>
+            <g transform="rotate(12 228 100)">
+              <rect
+                x="175"
+                y="17"
+                width="99"
+                height="150"
+                rx="10"
+                fill="#ff9187"
+              />
+              <path
+                d="M225 92c-78-47-21-76 0-48 21-28 78 1 0 48Z"
+                fill="#fff8eb"
+              />
+            </g>
+            <path d="M58 108h252l-30 87H86Z" fill="#8570ef" />
+            <rect x="46" y="99" width="274" height="20" rx="8" fill="#fff8eb" />
+            <path d="M103 106l62-83m100 83-62-83" stroke-width="13" />
+            <path
+              d="M103 106l62-83m100 83-62-83"
+              stroke="#fff8eb"
+              stroke-width="6"
+            />
+            <path
+              d="M114 140l6 33m31-33 3 33m30-33v33m32-33-3 33m39-33-6 33"
+              stroke-width="10"
+            />
+            <path
+              d="M318 32q0 23 22 24-22 0-22 23 0-23-21-23 21-1 21-24M36 58q0 14 13 14-13 0-13 14 0-14-13-14 13 0 13-14"
+              fill="#ffc55e"
+            />
+          </g>
+        </svg>
+      </section>
+      <div class="line">
+        <strong id="source"></strong
+        ><button class="link" id="reset">Reset to sample</button>
+      </div>
+      <section class="grid">
+        <aside>
+          <h2>Audience rules</h2>
+          <p>Active buyers ordered within</p>
+          <label
+            >Days since purchase <output id="daysVal"></output
+            ><input type="range" id="days" min="0" max="365" value="60"
+          /></label>
+          <p>Regular buyers meet both minimums</p>
+          <label
+            >Orders <output id="ordersVal"></output
+            ><input type="range" id="orders" min="1" max="30" value="4"
+          /></label>
+          <label
+            >Spend <output id="spendVal"></output
+            ><input
+              type="range"
+              id="spend"
+              min="0"
+              max="2000"
+              step="10"
+              value="200"
+          /></label>
+        </aside>
+        <article>
+          <h2>Customer mix</h2>
+          <p>Choose a segment to explore a campaign idea.</p>
+          <div id="mix"></div>
+          <div id="detail" aria-live="polite"></div>
+        </article>
+      </section>
+      <section id="method">
+        <h2>How it works</h2>
+        <p>
+          Each row represents one buyer. Buyers who exceed the day limit are
+          inactive. Regulars must reach both the order and spend thresholds.
+          Everyone else is grouped by their last purchase. Spend is historical
+          and cannot predict future sales.
+        </p>
+        <p>
+          Personal, AI-assisted extension inspired by a data science internship
+          project. This demo uses rules and synthetic data. The original
+          clustering analysis is separate. Files are processed in this tab.
+          Reloading clears imported data.
+        </p>
+      </section>
+    </main>
+    <dialog id="importer">
+      <h2>Use your own figures</h2>
+      <p>
+        Use one anonymised row per buyer. Include only days since the last
+        purchase, order count and total spend in euros for the same reporting
+        period.
+      </p>
+      <p>
+        CSV or tab-separated text · up to 10,000 buyers · 1 MB. Use semicolons
+        or tabs for decimal commas.
+      </p>
+      <label
+        >Choose file<input
+          id="file"
+          type="file"
+          accept=".csv,.tsv,.txt" /></label
+      ><label
+        >Or paste a table<textarea
+          rows="5"
+          id="paste"
+          placeholder="days,orders,spend&#10;90,5,320.50&#10;14,2,70"
+        ></textarea>
+      </label>
+      <p role="alert" id="error"></p>
+      <div class="actions">
+        <button id="apply">Use table</button
+        ><button class="outline" id="cancel">Cancel</button>
+      </div>
+    </dialog>
+  </body>
+</html>
