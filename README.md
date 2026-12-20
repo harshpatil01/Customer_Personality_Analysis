@@ -1,5 +1,7 @@
 # Customer Personality Analysis and Segmentation
 
+[Open Audience Planner in your browser](https://harshpatil01.github.io/Customer_Personality_Analysis/) · Personal demo with synthetic examples
+
 > **Context:** Data science internship project at Ai Variant (2024–2025), built on a public dataset. Shared with no confidential company data.
 
 ## Audience planner · personal extension
