@@ -13,7 +13,7 @@
   </head>
   <body>
     <header>
-      <strong><span>◒</span> Audience planner</strong>
+      <strong><span class="logo" aria-hidden="true"></span> Audience planner</strong>
       <nav>
         <a href="#method">How it works</a
         ><a href="https://github.com/harshpatil01/Customer_Personality_Analysis"
@@ -24,77 +24,27 @@
     <main>
       <section class="hero">
         <div>
-          <small>Customer segmentation</small>
-          <h1>Who’s worth <em>winning back?</em></h1>
+          <small>Segments / Win-back</small>
+          <h1>Who’s worth winning back?</h1>
           <p>
             Find regular buyers who’ve gone quiet. Adjust the rules to see how
             many people qualify and what they spent.
           </p>
-          <div class="actions">
-            <button id="open">Import data</button
-            ><button class="outline" id="export">Export summary ↓</button>
-          </div>
         </div>
-        <svg viewBox="0 0 360 224" aria-hidden="true">
-          <ellipse cx="187" cy="199" rx="151" ry="12" fill="#c6bcf0" />
-          <g
-            stroke="#211843"
-            stroke-width="4"
-            stroke-linejoin="round"
-            stroke-linecap="round"
-          >
-            <g transform="rotate(-13 136 101)">
-              <rect
-                x="76"
-                y="28"
-                width="106"
-                height="128"
-                rx="9"
-                fill="#ffc55e"
-              />
-              <circle cx="128" cy="63" r="17" fill="#fff8eb" />
-              <path d="M95 114q4-54 66 0" fill="#fff8eb" />
-            </g>
-            <g transform="rotate(12 228 100)">
-              <rect
-                x="175"
-                y="17"
-                width="99"
-                height="150"
-                rx="10"
-                fill="#ff9187"
-              />
-              <path
-                d="M225 92c-78-47-21-76 0-48 21-28 78 1 0 48Z"
-                fill="#fff8eb"
-              />
-            </g>
-            <path d="M58 108h252l-30 87H86Z" fill="#8570ef" />
-            <rect x="46" y="99" width="274" height="20" rx="8" fill="#fff8eb" />
-            <path d="M103 106l62-83m100 83-62-83" stroke-width="13" />
-            <path
-              d="M103 106l62-83m100 83-62-83"
-              stroke="#fff8eb"
-              stroke-width="6"
-            />
-            <path
-              d="M114 140l6 33m31-33 3 33m30-33v33m32-33-3 33m39-33-6 33"
-              stroke-width="10"
-            />
-            <path
-              d="M318 32q0 23 22 24-22 0-22 23 0-23-21-23 21-1 21-24M36 58q0 14 13 14-13 0-13 14 0-14-13-14 13 0 13-14"
-              fill="#ffc55e"
-            />
-          </g>
-        </svg>
+        <div class="actions">
+          <button class="outline" id="open">Import data</button
+          ><button id="export">Export summary ↓</button>
+        </div>
       </section>
       <div class="line">
-        <strong id="source"></strong
+        <span class="live"><i aria-hidden="true"></i><strong id="source"></strong>
+          <span class="stamp" id="stamp"></span></span
         ><button class="link" id="reset">Reset to sample</button>
       </div>
       <section class="grid">
         <aside>
           <h2>Audience rules</h2>
+          <code class="query" id="query" aria-live="off"></code>
           <p>Active buyers ordered within</p>
           <label
             >Days since purchase <output id="daysVal"></output

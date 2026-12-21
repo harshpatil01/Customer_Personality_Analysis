@@ -10,9 +10,38 @@ let rows = sample(),
 const fields = ["days", "orders", "spend"];
 const limits = () =>
   Object.fromEntries(fields.map((id) => [id, Number(el(id).value)]));
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const shown = new Map();
+// Count the displayed figure up or down to the new value. The value itself is exact.
+function countTo(node, count, total) {
+  const label = (n) =>
+    n + " · " + ((100 * n) / total).toFixed(1) + "%";
+  const from = shown.get(node) ?? 0;
+  shown.set(node, count);
+  if (still.matches || from === count) return (node.textContent = label(count));
+  node.classList.remove("tick");
+  void node.offsetWidth;
+  node.classList.add("tick");
+  const start = performance.now();
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / 450);
+    const n = Math.round(from + (count - from) * (1 - (1 - t) ** 3));
+    node.textContent = label(t < 1 ? n : count);
+    if (t < 1 && shown.get(node) === count) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+let changed = Date.now();
+function stamp() {
+  const s = Math.round((Date.now() - changed) / 1000);
+  el("stamp").textContent =
+    "· recalculated " + (s < 2 ? "just now" : s < 60 ? s + "s ago" : Math.floor(s / 60) + "m ago");
+}
+setInterval(stamp, 1000);
 const buttons = segment(rows, limits()).map((group, i) => {
   const button = document.createElement("button");
-  button.innerHTML = "<span></span><progress aria-hidden='true' max='1'></progress><b></b>";
+  button.style.setProperty("--row", i);
+  button.innerHTML = "<span></span><span class='bar' aria-hidden='true'><i></i></span><b></b>";
   button.firstChild.textContent = group.name;
   button.onclick = () => {
     selected = i;
@@ -27,13 +56,18 @@ function render() {
     el(id + "Val").textContent = id === "spend" ? "€" + rules[id] : rules[id];
   el("source").textContent =
     source + " · " + rows.length.toLocaleString("en-IE") + " buyers";
+  el("query").innerHTML =
+    "<b>regular</b>  = orders ≥ " + rules.orders + " AND spend ≥ €" + rules.spend +
+    "\n<b>inactive</b> = days_since_purchase > " + rules.days;
+  changed = Date.now();
+  stamp();
   const groups = segment(rows, rules);
   groups.forEach((g, i) => {
     const button = buttons[i];
     button.setAttribute("aria-pressed", String(i === selected));
-    button.querySelector("progress").value = g.count / rows.length;
-    button.querySelector("b").textContent =
-      g.count + " · " + ((100 * g.count) / rows.length).toFixed(1) + "%";
+    button.querySelector(".bar i").style.width =
+      ((100 * g.count) / rows.length).toFixed(2) + "%";
+    countTo(button.querySelector("b"), g.count, rows.length);
   });
   const g = groups[selected];
   const detail = el("detail");
