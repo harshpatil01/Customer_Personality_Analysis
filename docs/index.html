@@ -8,85 +8,70 @@
       content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <title>Customer segments · Audience planner</title>
-    <link rel="stylesheet" href="style.css" />
-    <script type="module" src="app.mjs"></script>
+    <link rel="stylesheet" href="style.css?v=crm1" />
+    <script type="module" src="app.mjs?v=crm1"></script>
   </head>
   <body>
-    <header>
-      <strong><span class="logo" aria-hidden="true"></span> Audience planner</strong>
-      <nav>
-        <a href="#method">How it works</a
-        ><a href="https://github.com/harshpatil01/Customer_Personality_Analysis"
-          >GitHub ↗</a
-        >
-      </nav>
-    </header>
-    <main>
+    <header><div class="wrap top">
+      <strong><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c6a9ff"/><g fill="none" stroke="#291642" stroke-width="2.4"><circle cx="13" cy="16" r="7"/><circle cx="19" cy="16" r="7"/></g></svg>Audience Planner</strong>
+      <nav><a href="#method">Method</a><a href="https://github.com/harshpatil01/Customer_Personality_Analysis">GitHub ↗</a></nav>
+    </div></header>
+    <main class="wrap">
       <section class="hero">
-        <div>
-          <small>Segments / Win-back</small>
+        <div><small>Customer segmentation</small>
           <h1>Who’s worth winning back?</h1>
-          <p>
-            Find regular buyers who’ve gone quiet. Adjust the rules to see how
-            many people qualify and what they spent.
-          </p>
+          <p>Find repeat buyers who’ve gone quiet and plan a campaign to test.</p>
         </div>
-        <div class="actions">
-          <button class="outline" id="open">Import data</button
-          ><button id="export">Export summary ↓</button>
-        </div>
+        <div class="actions"><button class="outline" id="open">Import data</button><button id="export">Export summary ↓</button></div>
       </section>
-      <div class="line">
-        <span class="live"><i aria-hidden="true"></i><strong id="source"></strong>
-          <span class="stamp" id="stamp"></span></span
-        ><button class="link" id="reset">Reset to sample</button>
-      </div>
+      <div class="line"><strong id="source"></strong><button class="link" id="reset">Reset to sample ↺</button></div>
+      <a class="jump" href="#detail"><strong id="summary"></strong> View brief ↓</a>
       <section class="grid">
         <aside>
           <h2>Audience rules</h2>
-          <code class="query" id="query" aria-live="off"></code>
-          <p>Active buyers ordered within</p>
-          <label
-            >Days since purchase <output id="daysVal"></output
-            ><input type="range" id="days" min="0" max="365" value="60"
-          /></label>
-          <p>Regular buyers meet both minimums</p>
-          <label
-            >Orders <output id="ordersVal"></output
-            ><input type="range" id="orders" min="1" max="30" value="4"
-          /></label>
-          <label
-            >Spend <output id="spendVal"></output
-            ><input
-              type="range"
-              id="spend"
-              min="0"
-              max="2000"
-              step="10"
-              value="200"
-          /></label>
+          <label for="days">Active window <output id="daysVal" for="days"></output></label>
+          <input type="range" id="days" min="0" max="365" value="60" />
+          <div class="presets" role="group" aria-label="Active window presets">
+            <button data-days="30">30 days</button><button data-days="60">60 days</button><button data-days="90">90 days</button>
+          </div>
+          <p>A buyer is inactive after this many days without an order.</p>
+          <hr>
+          <h3>Regular buyers</h3><p>Both minimums must be met.</p>
+          <label for="orders">Orders <output id="ordersVal" for="orders"></output></label>
+          <input type="range" id="orders" min="1" max="30" value="4" />
+          <label for="spend">Total spend <output id="spendVal" for="spend"></output></label>
+          <input type="range" id="spend" min="0" max="2000" step="10" value="200" />
         </aside>
         <article>
           <h2>Customer mix</h2>
-          <p>Choose a segment to explore a campaign idea.</p>
-          <div id="mix"></div>
-          <div id="detail" aria-live="polite"></div>
+          <div class="distribution">
+            <div class="chart" aria-hidden="true">
+              <svg viewBox="0 0 120 120" id="ring"></svg>
+              <div><strong id="share"></strong>of buyers</div>
+            </div>
+            <div class="list">
+              <div class="columns"><span>Select a segment</span><span>Buyers</span><span>Share</span></div>
+              <div id="mix" role="group" aria-label="Customer segments"></div>
+            </div>
+          </div>
+          <section id="detail" aria-live="polite" aria-atomic="true">
+            <small>Campaign brief</small>
+            <h2 id="audience"></h2>
+            <p id="query"></p>
+            <dl>
+              <div><dt>Buyers</dt><dd id="buyers"></dd></div>
+              <div><dt>Past spend</dt><dd id="past"></dd></div>
+              <div><dt>Spend per buyer</dt><dd id="average"></dd></div>
+            </dl>
+            <p id="compare"></p>
+            <p id="idea"></p>
+          </section>
         </article>
       </section>
       <section id="method">
         <h2>How it works</h2>
-        <p>
-          Each row represents one buyer. Buyers who exceed the day limit are
-          inactive. Regulars must reach both the order and spend thresholds.
-          Everyone else is grouped by their last purchase. Spend is historical
-          and cannot predict future sales.
-        </p>
-        <p>
-          Personal, AI-assisted extension inspired by a data science internship
-          project. This demo uses rules and synthetic data. The original
-          clustering analysis is separate. Files are processed in this tab.
-          Reloading clears imported data.
-        </p>
+        <p>Each row represents one buyer. The active window includes its final day. The comparison changes only that window, keeping your order and spend minimums fixed. Historical spend is not a sales forecast. Confirm contact permission before any outreach.</p>
+        <p>Personal, AI-assisted extension of a data science training project. This demo uses rules and fictional sample data. The original clustering analysis is separate. Imported data stays in this tab and clears on reload.</p>
       </section>
     </main>
     <dialog id="importer">
