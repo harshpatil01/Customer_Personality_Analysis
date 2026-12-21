@@ -1,8 +1,17 @@
-# Customer Personality Analysis and Segmentation
+# Audience Planner · Customer Personality Analysis
 
 [Open Audience Planner in your browser](https://harshpatil01.github.io/Customer_Personality_Analysis/) · Personal demo with synthetic examples
 
-> **Context:** Data science internship project at Ai Variant (2024–2025), built on a public dataset. Shared with no confidential company data.
+**Which repeat buyers should enter a win-back campaign?** With the fictional sample, switch from 60 to 90 days without a purchase. Keep the minimums at four orders and €200 in past spend.
+
+| Active window | Lapsed regulars | Share of 480 buyers |
+| --- | ---: | ---: |
+| 60 days | 92 | 19.2% |
+| 90 days | 60 | 12.5% |
+
+The longer window excludes 32 buyers whose last purchase was 61–90 days ago. The campaign brief suggests a test for the selected group. Past spend does not predict sales or establish permission to contact buyers.
+
+[![Audience Planner showing the 60-day sample and campaign brief](docs/audience-planner.jpg)](https://harshpatil01.github.io/Customer_Personality_Analysis/)
 
 ## Audience planner · personal extension
 
@@ -16,7 +25,7 @@ python3 -m http.server 4223 --bind 127.0.0.1 --directory docs
 
 With Node.js 22, run `node --test tests/segments.test.mjs`. No package install is needed for this extension.
 
-Try changing the active window from 60 days to 90. Regulars must have at least the minimum orders and spend. Only buyers beyond the active window count as inactive. The default sample has 92 lapsed regulars at 60 days, four orders and €200. This is a synthetic illustration. Historical spend does not estimate recoverable revenue.
+The inactivity rule is strictly greater than the selected number of days. Buyers must meet both minimums to qualify as regulars.
 
 Import or paste one anonymised row per buyer for a consistent reporting period. Use exactly these headers in any order. The planner accepts commas, tabs or semicolons, up to 10,000 rows and 1 MB. Use tabs or semicolons for decimal commas. Omit currency symbols, thousands separators and personal identifiers.
 
@@ -29,12 +38,8 @@ days,orders,spend
 The browser calculates four exclusive groups and exports totals and threshold settings. Refresh to clear the data. The demo assumes euro amounts and unique buyers. It cannot detect duplicate records or determine contact permission. Campaign ideas are hypotheses to test.
 
 ## Original analysis
-This project analyzes customer behavior and spending patterns to segment customers into distinct groups. By leveraging clustering algorithms, we uncover actionable insights to enable:
-- Targeted marketing campaigns
-- Improved customer satisfaction
-- Optimized product offerings
 
-The project also includes an interactive Streamlit web app for dynamic exploration of clustering results.
+This separate Ai Variant training project (2024–2025) uses a public customer dataset to explore clustering. The Streamlit app lets reviewers compare methods and inspect the groups. No confidential company data is included.
 
 ## Features
 - **Exploratory Data Analysis (EDA):**
@@ -91,9 +96,9 @@ The repository includes a Streamlit app featuring:
 
 **Example:** Select **KMeans**, set clusters to `4`, and view segmentation results.
 
-## Results
-- Clustering algorithms revealed meaningful customer groups, supporting targeted marketing strategies.
-- **KMeans** clustering delivered well-defined clusters validated by evaluation metrics.
+## Interpreting the clusters
+
+Cluster labels describe patterns in the dataset. Compare group sizes and spending profiles before proposing a campaign. The analysis does not measure campaign lift.
 
 ## How to Run
 ```bash
@@ -111,14 +116,9 @@ streamlit run app.py
 - `Details about the Dataset.docx`: column descriptions
 - `Customer Personality Analysis.pptx`: project presentation
 
-## Conclusion
+## What the two approaches show
 
-
-	•	Preprocessing, feature engineering, and visualization are key to effective analysis.
- 
-	•	Clustering models provide actionable customer segmentation.
- 
-	•	The Streamlit app makes these insights accessible and interactive.
+Clustering helps explore buyer patterns. The browser planner uses explicit rules so a reviewer can trace why a buyer enters or leaves the audience.
 
 ## License
 
