@@ -1,6 +1,8 @@
-# Audience Planner · Customer Personality Analysis
+# Audience Planner
 
-[Open Audience Planner in your browser](https://harshpatil01.github.io/Customer_Personality_Analysis/) · Personal demo with synthetic examples
+**Customer Segmentation & Win-Back Analysis**
+
+[Open Audience Planner in your browser](https://harshpatil01.github.io/audience-planner/) · Personal demo with synthetic examples
 
 **Which repeat buyers should enter a win-back campaign?** With the fictional sample, switch from 60 to 90 days without a purchase. Keep the minimums at four orders and €200 in past spend.
 
@@ -11,9 +13,9 @@
 
 The longer window excludes 32 buyers whose last purchase was 61–90 days ago. The campaign brief suggests a test for the selected group. Past spend does not predict sales or establish permission to contact buyers.
 
-[![Audience Planner showing the 60-day sample and campaign brief](docs/audience-planner.jpg)](https://harshpatil01.github.io/Customer_Personality_Analysis/)
+[![Audience Planner showing the 60-day sample and campaign brief](docs/audience-planner.jpg)](https://harshpatil01.github.io/audience-planner/)
 
-## Audience planner · personal extension
+## Audience Planner · personal extension
 
 Which repeat buyers have gone quiet? This independent, AI-assisted browser demo uses 480 fictional buyers and explicit recency, frequency and spend rules. The original internship clustering analysis and Streamlit app remain separate. The planner uses no internship files or trained models.
 
@@ -37,7 +39,7 @@ days,orders,spend
 
 The browser calculates four exclusive groups and exports totals and threshold settings. Refresh to clear the data. The demo assumes euro amounts and unique buyers. It cannot detect duplicate records or determine contact permission. Campaign ideas are hypotheses to test.
 
-## Original analysis
+## Customer Personality Analysis – Original Training Project
 
 This separate Ai Variant training project (2024–2025) uses a public customer dataset to explore clustering. The Streamlit app lets reviewers compare methods and inspect the groups. No confidential company data is included.
 
@@ -102,8 +104,8 @@ Cluster labels describe patterns in the dataset. Compare group sizes and spendin
 
 ## How to Run
 ```bash
-git clone https://github.com/harshpatil01/Customer_Personality_Analysis.git
-cd Customer_Personality_Analysis
+git clone https://github.com/harshpatil01/audience-planner.git
+cd audience-planner
 pip install -r requirements.txt
 streamlit run app.py
 ```
