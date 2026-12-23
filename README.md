@@ -39,9 +39,9 @@ days,orders,spend
 
 The browser calculates four exclusive groups and exports totals and threshold settings. Refresh to clear the data. The demo assumes euro amounts and unique buyers. It cannot detect duplicate records or determine contact permission. Campaign ideas are hypotheses to test.
 
-## Customer Personality Analysis – Original Training Project
+## Customer Personality Analysis – Original Internship Project
 
-This separate Ai Variant training project (2024–2025) uses a public customer dataset to explore clustering. The Streamlit app lets reviewers compare methods and inspect the groups. No confidential company data is included.
+This separate Ai Variant internship project (2024–2025) uses a public customer dataset to explore clustering. The Streamlit app lets reviewers compare methods and inspect the groups. No confidential company data is included.
 
 ## Features
 - **Exploratory Data Analysis (EDA):**
